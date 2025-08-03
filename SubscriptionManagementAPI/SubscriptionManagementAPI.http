@@ -1,0 +1,197 @@
+@SubscriptionManagementAPI_HostAddress = http://localhost:5103
+@token = YOUR_JWT_TOKEN_HERE
+
+# Test Health Check
+GET {{SubscriptionManagementAPI_HostAddress}}/api/plans
+Accept: application/json
+
+###
+
+# Register a new user
+POST {{SubscriptionManagementAPI_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "password": "password123"
+}
+
+###
+
+# Login user
+POST {{SubscriptionManagementAPI_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "password123"
+}
+
+###
+
+# Login as admin
+POST {{SubscriptionManagementAPI_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+###
+
+# Get all subscription plans (no auth required)
+GET {{SubscriptionManagementAPI_HostAddress}}/api/plans
+Accept: application/json
+
+###
+
+# Get specific plan by ID
+GET {{SubscriptionManagementAPI_HostAddress}}/api/plans/1
+Accept: application/json
+
+###
+
+# Create new subscription plan (Admin only)
+POST {{SubscriptionManagementAPI_HostAddress}}/api/plans
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Premium Plan",
+  "description": "Premium features for power users",
+  "price": 49.99,
+  "durationInDays": 30,
+  "features": [
+    "Unlimited Projects",
+    "500GB Storage",
+    "24/7 Phone Support",
+    "Premium Analytics",
+    "Full API Access",
+    "White-label Options"
+  ]
+}
+
+###
+
+# Update subscription plan (Admin only)
+PUT {{SubscriptionManagementAPI_HostAddress}}/api/plans/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Basic Plan Updated",
+  "price": 12.99,
+  "features": [
+    "5 Projects",
+    "15GB Storage",
+    "Email Support",
+    "Basic Analytics",
+    "Mobile App Access"
+  ]
+}
+
+###
+
+# Subscribe to a plan (User)
+POST {{SubscriptionManagementAPI_HostAddress}}/api/subscriptions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "subscriptionPlanId": 2,
+  "paymentMethod": "Credit Card",
+  "paymentDetails": {
+    "cardNumber": "**** **** **** 1234",
+    "expiryDate": "12/25",
+    "cvv": "***",
+    "cardholderName": "John Doe"
+  }
+}
+
+###
+
+# Get my subscriptions
+GET {{SubscriptionManagementAPI_HostAddress}}/api/subscriptions/my-subscriptions
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Get my active subscriptions
+GET {{SubscriptionManagementAPI_HostAddress}}/api/subscriptions/my-active-subscriptions
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Get user subscriptions by user ID (Admin or own subscriptions)
+GET {{SubscriptionManagementAPI_HostAddress}}/api/subscriptions/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Cancel a subscription
+POST {{SubscriptionManagementAPI_HostAddress}}/api/subscriptions/subscription/1/cancel
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "reason": "No longer needed"
+}
+
+###
+
+# Process a payment
+POST {{SubscriptionManagementAPI_HostAddress}}/api/payments/process
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 29.99,
+  "currency": "USD",
+  "paymentMethod": "Credit Card",
+  "paymentDetails": {
+    "cardNumber": "**** **** **** 1234",
+    "expiryDate": "12/25",
+    "cvv": "***",
+    "cardholderName": "John Doe"
+  }
+}
+
+###
+
+# Get my payments
+GET {{SubscriptionManagementAPI_HostAddress}}/api/payments/my-payments
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Get payment by ID
+GET {{SubscriptionManagementAPI_HostAddress}}/api/payments/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Get user payments (Admin only)
+GET {{SubscriptionManagementAPI_HostAddress}}/api/payments/user/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Refund payment (Admin only)
+POST {{SubscriptionManagementAPI_HostAddress}}/api/payments/1/refund
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+# Delete/Disable subscription plan (Admin only)
+DELETE {{SubscriptionManagementAPI_HostAddress}}/api/plans/1
+Authorization: Bearer {{token}}

@@ -6,7 +6,6 @@ A complete, secure ASP.NET Core 9.0 Web API for subscription and membership mana
 - [Features](#-features)
 - [Quick Start](#-quick-start)
 - [API Documentation](#-api-documentation)
-- [Architecture](#-architecture)
 - [Testing](#-testing)
 - [Database](#-database)
 - [Security](#-security)
